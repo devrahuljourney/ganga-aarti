@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { api, session } from '../lib/api';
-import Diya from '../site/components/Diya/Diya';
 
 export default function Login({ onSuccess }) {
   const [password, setPassword] = useState('');
@@ -25,7 +24,7 @@ export default function Login({ onSuccess }) {
   return (
     <div className="login">
       <form className="login__card" onSubmit={submit}>
-        <Diya className="login__diya" />
+        <span className="login__mark">काशी ज्योत</span>
         <h1>Kashi Jyot Admin</h1>
         <p>Enquiries, photos, videos and website text.</p>
         <label className="a-field">

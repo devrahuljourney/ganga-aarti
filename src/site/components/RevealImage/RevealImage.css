@@ -1,0 +1,3 @@
+.ri { position: relative; overflow: hidden; background: var(--surface, #1b1511); }
+.ri__inner { position: absolute; inset: -8% 0; will-change: transform; }
+.ri .media, .ri .media img, .ri .media video { width: 100%; height: 100%; object-fit: cover; }

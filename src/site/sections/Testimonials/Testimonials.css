@@ -1,0 +1,15 @@
+.testi__inner { display: grid; justify-items: center; text-align: center; gap: 28px; max-width: 1080px; }
+.testi__mark { font-family: var(--font-serif); font-size: 7rem; line-height: 0.5; height: 0.4em; color: var(--gold); margin-top: 20px; }
+.testi__quote { margin: 0; min-height: 5.4em; font-family: var(--font-serif); font-size: clamp(1.6rem, 2.8vw, 2.6rem); line-height: 1.32; }
+:lang(hi) .testi__quote { font-family: var(--font-deva); font-size: clamp(1.4rem, 2.3vw, 2.15rem); line-height: 1.55; }
+.testi__quote .st__w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.12em 0 0.16em; margin: -0.12em 0 -0.16em; white-space: pre; }
+.testi__quote .st__i { display: inline-block; }
+.testi__meta { display: grid; gap: 4px; }
+.testi__meta b { font-weight: 500; font-size: 15px; letter-spacing: 0.08em; }
+.testi__meta span { color: var(--fg-dim); font-size: 14px; }
+.testi__tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 18px; width: 100%; margin-top: 28px; }
+.testi__tab { display: grid; gap: 12px; text-align: left; color: var(--fg-dim); font-size: 13px; transition: color 0.4s; }
+.testi__tab.is-active, .testi__tab:hover { color: var(--cream); }
+.testi__track { position: relative; display: block; height: 1px; background: var(--line); overflow: hidden; }
+.testi__track i { position: absolute; inset: 0; background: var(--gold); transform-origin: left; transform: scaleX(0); }
+@media (max-width: 640px) { .testi__tabname { display: none; } .testi__tabs { grid-template-columns: repeat(4, 1fr); } }

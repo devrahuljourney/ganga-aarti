@@ -1,0 +1,13 @@
+.splash { position: fixed; inset: 0; z-index: 1000; background: var(--night); color: var(--cream); }
+.splash__mark { position: absolute; left: 0; right: 0; bottom: 50%; display: grid; justify-items: center; gap: 14px; padding-bottom: 26px; }
+.splash__word { font-family: var(--font-deva); font-size: clamp(3.2rem, 9vw, 8rem); line-height: 1.1; color: var(--cream); }
+:lang(en) .splash__word { font-family: var(--font-serif); font-weight: 500; }
+.splash__word { display: flex; gap: 0.28em; }
+.splash__clip { display: block; overflow: hidden; padding: 0.14em 0.04em 0.04em; }
+.splash__word .st { display: block; }
+.splash__sub { font-size: 11px; letter-spacing: 0.42em; text-transform: uppercase; color: var(--gold); }
+.splash__line { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--gold); transform-origin: left; }
+.splash__count { position: absolute; left: var(--pad); bottom: 36px; font-family: var(--font-serif); font-size: 15px; letter-spacing: 0.2em; color: var(--cream-dim); }
+.splash__count::after { content: ' %'; }
+.splash__skip { position: absolute; right: var(--pad); bottom: 32px; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--cream-dim); padding: 8px 0; border-bottom: 1px solid rgba(239, 230, 214, 0.2); transition: color 0.3s; }
+.splash__skip:hover { color: var(--gold); }

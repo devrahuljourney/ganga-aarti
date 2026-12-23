@@ -13,6 +13,7 @@ function validate(body = {}) {
     team: clean(body.team, 10),
     date: clean(body.date, 10),
     city: clean(body.city, 80),
+    venue: clean(body.venue, 60),
     name: clean(body.name, 80),
     phone: clean(body.phone, 20),
     message: clean(body.message, 1000),
@@ -29,12 +30,16 @@ function validate(body = {}) {
 export const enquiriesRouter = Router();
 
 enquiriesRouter.post('/', rateLimit({ windowMs: 10 * 60 * 1000, max: 6 }), async (req, res) => {
-  if (req.body?.website) return res.status(201).json({ ok: true });
+  if (req.body?.website) return res.status(201).json({ ok: true, ref: `KJ-${1000 + Math.floor(Math.random() * 9000)}` });
   const { entry, errors } = validate(req.body);
   if (errors.length) return res.status(400).json({ error: 'invalid', fields: errors });
-  const record = { id: crypto.randomUUID(), ...entry, status: 'new', note: '', createdAt: new Date().toISOString() };
+  const seq = await update('meta', {}, meta => {
+    meta.enquirySeq = (Number(meta.enquirySeq) || 1040) + 1;
+    return meta.enquirySeq;
+  });
+  const record = { id: crypto.randomUUID(), ref: `KJ-${seq}`, ...entry, status: 'new', note: '', createdAt: new Date().toISOString() };
   await update('enquiries', [], list => list.unshift(record));
-  res.status(201).json({ ok: true, id: record.id });
+  res.status(201).json({ ok: true, id: record.id, ref: record.ref });
 });
 
 enquiriesRouter.get('/', requireAdmin, async (req, res) => {

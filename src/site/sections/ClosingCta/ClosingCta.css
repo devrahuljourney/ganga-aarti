@@ -1,0 +1,8 @@
+.cta { position: relative; overflow: hidden; padding: clamp(130px, 22vh, 240px) var(--pad); text-align: center; }
+.cta__media { position: absolute; inset: 0; overflow: hidden; }
+.cta__bg { position: absolute; inset: -12% 0; }
+.cta__media::after { content: ''; position: absolute; inset: 0; background: rgba(20, 16, 13, 0.72); }
+.cta__inner { position: relative; display: grid; justify-items: center; gap: 28px; max-width: 1000px; }
+.cta__inner .lead { margin: 0 auto; color: rgba(239, 230, 214, 0.82); }
+.cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 8px; }
+@media (max-width: 640px) { .cta__actions { flex-direction: column; width: 100%; } .cta__actions .btn { width: 100%; } }

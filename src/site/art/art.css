@@ -1,0 +1,10 @@
+.skyline { display: block; width: 100%; color: var(--gold); }
+.lotus { color: var(--gold); }
+.alpana { display: block; width: min(420px, 70vw); margin: 0 auto; color: var(--gold); }
+.line-icon { color: var(--gold); flex-shrink: 0; }
+.torana { position: relative; aspect-ratio: 400 / 560; padding: 6.5% 6.5% 0; }
+.torana__clipdef { position: absolute; }
+.torana__media { position: relative; width: 100%; height: 100%; }
+.torana__media .ri { width: 100%; height: 100%; }
+.torana__lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: var(--gold); }
+.torana__lines path, .torana__lines circle { stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; }

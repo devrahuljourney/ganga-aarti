@@ -1,0 +1,6 @@
+.cities { border-top: 1px solid var(--line); }
+.cities__list { text-align: center; font-family: var(--font-serif); font-size: clamp(1.8rem, 3.6vw, 3.4rem); line-height: 1.45; max-width: 1100px; margin: 0 auto; color: var(--ink); }
+:lang(hi) .cities__list { font-family: var(--font-deva); font-size: clamp(1.6rem, 3vw, 2.8rem); line-height: 1.7; }
+.cities__name { display: inline; transition: color 0.4s; }
+.cities__name:hover { color: var(--maroon); }
+.cities__list i { font-style: normal; font-size: 0.32em; vertical-align: middle; margin: 0 0.7em; color: var(--gold); }

@@ -1,0 +1,27 @@
+.rite { position: relative; overflow: hidden; }
+.rite__inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 110px); align-items: center; min-height: 100vh; padding: calc(var(--nav-h) + 20px) var(--pad) 60px; max-width: calc(var(--max) + var(--pad) * 2); margin: 0 auto; }
+.rite__text { display: grid; gap: 24px; align-content: center; }
+.rite__steps { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.rite__step { display: grid; grid-template-columns: 64px 1fr; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--line); opacity: 0.38; transition: opacity 0.6s var(--ease); }
+.rite__step.is-active, .rite__step.is-done { opacity: 1; }
+.rite__step.is-done { opacity: 0.6; }
+.rite__times { font-family: var(--font-serif); font-size: 1.9rem; line-height: 1; color: var(--gold); }
+.rite__step h3 { font-family: var(--font-serif); font-size: 1.35rem; margin-bottom: 4px; }
+:lang(hi) .rite__step h3 { font-family: var(--font-deva); font-size: 1.25rem; }
+.rite__step p { font-size: 14.5px; color: var(--fg-dim); }
+.rite__step.is-active h3 { color: var(--gold); }
+.rite__visual { position: relative; height: min(78vh, 720px); aspect-ratio: 360 / 540; justify-self: center; }
+.rite__photo { position: absolute; inset: 0; overflow: hidden; }
+.rite__photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.6) brightness(0.4) sepia(0.25); }
+.rite__photo::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 30%, rgba(20, 16, 13, 0.85) 100%); }
+.rite__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rite__ghost { stroke: rgba(239, 230, 214, 0.1); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.rite__path { stroke: var(--gold); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.rite__dot { fill: #ffe3a8; }
+.rite__glow { fill: rgba(255, 190, 90, 0.22); }
+.rite__count { position: absolute; right: 18px; bottom: 14px; display: flex; align-items: baseline; gap: 8px; font-family: var(--font-serif); color: var(--fg-dim); }
+.rite__count b { font-weight: 500; font-size: 3rem; line-height: 1; color: var(--cream); }
+@media (max-width: 899px) {
+  .rite__inner { grid-template-columns: 1fr; min-height: 0; padding: clamp(96px, 14vh, 140px) var(--pad); }
+  .rite__visual { height: auto; width: min(100%, 420px); }
+}

@@ -1,0 +1,12 @@
+.tfeat__grid { display: grid; grid-template-columns: 0.9fr 1fr; gap: clamp(48px, 8vw, 140px); align-items: center; }
+.tfeat__arch { width: min(100%, 480px); justify-self: center; }
+.tfeat__arch .torana__lines { color: var(--maroon); opacity: 0.55; }
+.tfeat__text { display: grid; gap: 24px; justify-items: start; }
+.tfeat__text .display-2 { color: var(--ink); }
+.facts { display: grid; width: 100%; margin: 6px 0 8px; border-top: 1px solid var(--line); }
+.facts__row { display: grid; grid-template-columns: 140px 1fr; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.facts dt { font-size: 11.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--fg-dim); }
+:lang(hi) .facts dt { font-size: 14px; letter-spacing: 0.02em; text-transform: none; }
+.facts dd { margin: 0; font-family: var(--font-serif); font-size: 1.15rem; }
+:lang(hi) .facts dd { font-family: var(--font-deva); font-size: 1.05rem; }
+@media (max-width: 900px) { .tfeat__grid { grid-template-columns: 1fr; } }

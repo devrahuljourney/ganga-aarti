@@ -1,0 +1,9 @@
+.mbar { display: none; }
+@media (max-width: 720px) {
+  .mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; display: grid; grid-template-columns: 1fr 1.4fr; height: 60px; background: var(--night); border-top: 1px solid rgba(198, 161, 91, 0.3); padding-bottom: env(safe-area-inset-bottom); }
+  .mbar a { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; }
+  :lang(hi) .mbar a { font-size: 15px; letter-spacing: 0.02em; text-transform: none; }
+  .mbar svg { width: 16px; height: 16px; }
+  .mbar__call { color: var(--cream); }
+  .mbar__book { background: var(--maroon); color: #f7eee2; }
+}

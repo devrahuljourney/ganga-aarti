@@ -1,0 +1,25 @@
+.gfilters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: clamp(40px, 6vh, 64px); }
+.gfilter { height: 42px; padding: 0 20px; border: 1px solid var(--line); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-dim); transition: background 0.4s, color 0.4s, border-color 0.4s; }
+:lang(hi) .gfilter { font-size: 15px; letter-spacing: 0.02em; text-transform: none; }
+.gfilter:hover { color: var(--ink); border-color: var(--ink); }
+.gfilter.is-active { background: var(--ink); border-color: var(--ink); color: var(--ivory); }
+.gallery__grid { columns: 3; column-gap: clamp(14px, 2vw, 28px); }
+.gtile { margin: 0 0 clamp(14px, 2vw, 28px); break-inside: avoid; display: grid; gap: 10px; }
+.gtile__btn { position: relative; display: block; width: 100%; overflow: hidden; cursor: zoom-in; }
+.gtile .media { height: auto; }
+.gtile .media img, .gtile .media video { height: auto; transition: transform 1.2s var(--ease); }
+.gtile__btn:hover .media img, .gtile__btn:hover .media video { transform: scale(1.05); }
+.gtile__play { position: absolute; right: 14px; bottom: 14px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: rgba(20, 16, 13, 0.6); color: var(--cream); backdrop-filter: blur(6px); }
+.gtile figcaption { font-size: 14px; color: var(--fg-dim); }
+@media (max-width: 900px) { .gallery__grid { columns: 2; } }
+@media (max-width: 520px) { .gallery__grid { columns: 1; } }
+
+.lbox { position: fixed; inset: 0; z-index: 800; display: grid; grid-template-rows: 1fr auto; gap: 18px; padding: 70px var(--pad) 24px; background: rgba(14, 11, 9, 0.97); color: var(--cream); }
+.lbox__media { display: grid; place-items: center; min-height: 0; }
+.lbox__media img, .lbox__media video { max-width: 100%; max-height: 100%; object-fit: contain; }
+.lbox__close { position: absolute; top: 18px; right: var(--pad); width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid rgba(239, 230, 214, 0.25); }
+.lbox__bar { display: grid; grid-template-columns: 46px 1fr 46px; align-items: center; gap: 18px; text-align: center; }
+.lbox__bar button { width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid rgba(239, 230, 214, 0.25); transition: border-color 0.4s; }
+.lbox__bar button:hover, .lbox__close:hover { border-color: var(--gold); }
+.lbox__bar p { display: grid; gap: 4px; font-size: 14px; color: var(--cream-dim); }
+.lbox__bar span { font-size: 11px; letter-spacing: 0.24em; color: var(--gold); }

@@ -1,0 +1,17 @@
+.tgroup__figure { margin: 0 0 clamp(48px, 8vh, 90px); display: grid; gap: 24px; }
+.tgroup__figure .ri { aspect-ratio: 16 / 8; }
+.tgroup__figure figcaption { text-align: center; color: var(--gold); }
+.tgroup__members { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+.tgroup__member { display: grid; gap: 6px; padding: 28px 24px 0 0; }
+.tgroup__n { font-size: 12px; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 8px; }
+.tgroup__member h3 { font-family: var(--font-serif); font-size: 1.5rem; }
+:lang(hi) .tgroup__member h3 { font-family: var(--font-deva); font-size: 1.3rem; }
+.tgroup__member p { color: var(--fg-dim); font-size: 14.5px; }
+.tvalues__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 4vw, 64px); }
+.tvalue { display: grid; gap: 14px; align-content: start; padding-top: 28px; border-top: 1px solid var(--line); }
+.tvalue .line-icon { color: var(--maroon); }
+@media (max-width: 900px) {
+  .tgroup__figure .ri { aspect-ratio: 4 / 3; }
+  .tgroup__members { grid-template-columns: 1fr 1fr; row-gap: 28px; }
+  .tvalues__grid { grid-template-columns: 1fr; }
+}

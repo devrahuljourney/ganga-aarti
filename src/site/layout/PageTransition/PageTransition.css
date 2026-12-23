@@ -1,0 +1,6 @@
+.pt { position: fixed; inset: 0; z-index: 900; display: grid; place-items: center; background: var(--night); color: var(--cream); visibility: hidden; border-top: 1px solid var(--gold-soft); border-bottom: 1px solid var(--gold-soft); }
+.pt__mark { display: grid; justify-items: center; gap: 18px; }
+.pt__clip { display: block; overflow: hidden; padding: 0.12em 0.05em 0.02em; }
+.pt__word { display: block; font-family: var(--font-deva); font-size: clamp(2.4rem, 5vw, 4.4rem); line-height: 1.15; }
+:lang(en) .pt__word { font-family: var(--font-serif); font-weight: 500; }
+.pt__line { display: block; width: min(260px, 50vw); height: 1px; background: var(--gold); transform-origin: left; }

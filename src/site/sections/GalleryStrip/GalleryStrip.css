@@ -1,0 +1,27 @@
+.gstrip { position: relative; overflow: hidden; }
+.gstrip__head { padding-bottom: 0; }
+.gstrip__head .section-head { margin-bottom: clamp(32px, 5vh, 56px); }
+.gstrip__pin { position: relative; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--nav-h) - 20px) 0 60px; }
+.gstrip__track { display: flex; align-items: center; gap: clamp(20px, 2.4vw, 40px); padding: 0 var(--pad); width: max-content; will-change: transform; }
+.gstrip__item { margin: 0; display: grid; gap: 14px; flex-shrink: 0; }
+.gstrip__frame { overflow: hidden; background: var(--ivory-2); }
+.gstrip__frame .media { width: 120%; margin-left: -10%; }
+.gstrip__item--0 .gstrip__frame { width: clamp(280px, 30vw, 460px); height: min(62vh, 600px); }
+.gstrip__item--1 .gstrip__frame { width: clamp(300px, 34vw, 540px); height: min(48vh, 460px); }
+.gstrip__frame img, .gstrip__frame video { object-position: 50% 30%; }
+.gstrip__item--2 .gstrip__frame { width: clamp(260px, 26vw, 400px); height: min(54vh, 520px); }
+.gstrip__item figcaption { display: flex; gap: 14px; font-size: 14px; color: var(--fg-dim); }
+.gstrip__item figcaption span { color: var(--maroon); letter-spacing: 0.16em; font-size: 12px; padding-top: 2px; }
+.gstrip__more { display: grid; justify-items: start; gap: 18px; width: 280px; padding: 0 40px; color: var(--maroon); }
+.gstrip__bar { position: absolute; left: var(--pad); right: var(--pad); bottom: 36px; height: 1px; background: var(--line); }
+.gstrip__bar i { position: absolute; inset: 0; background: var(--maroon); transform-origin: left; transform: scaleX(0); }
+@media (max-width: 899px) {
+  .gstrip__pin { height: auto; padding: 0 0 clamp(80px, 12vh, 130px); }
+  .gstrip__track { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; scrollbar-width: none; }
+  .gstrip__track::-webkit-scrollbar { display: none; }
+  .gstrip__item { scroll-snap-align: center; }
+  .gstrip__item .gstrip__frame { width: 74vw; height: 92vw; }
+  .gstrip__frame .media { width: 100%; margin: 0; }
+  .gstrip__more { width: 60vw; }
+  .gstrip__bar { display: none; }
+}

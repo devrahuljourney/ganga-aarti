@@ -1,0 +1,28 @@
+.clist { overflow: hidden; }
+.clist__rows { position: relative; z-index: 2; border-bottom: 1px solid var(--line); }
+.crow { position: relative; display: grid; grid-template-columns: 70px 1.2fr 1fr 48px; align-items: center; gap: 24px; padding: clamp(26px, 3.4vw, 42px) 0; }
+.crow > span:not(.crow__rule) { transition: opacity 0.5s var(--ease); }
+.crow__rule { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--line); transform-origin: left; }
+.crow__thumb { display: none; }
+.crow__n { font-size: 12px; letter-spacing: 0.2em; color: var(--gold); }
+.crow__name { transition: transform 0.7s var(--ease), color 0.5s; }
+.crow__short { color: var(--fg-dim); font-size: 15px; max-width: 40ch; }
+.crow__go { display: inline-flex; width: 48px; height: 48px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 50%; color: var(--fg-dim); transition: background 0.5s var(--ease), border-color 0.5s, color 0.5s, transform 0.6s var(--ease); }
+.crow.is-dimmed > span:not(.crow__rule) { opacity: 0.35; }
+.crow.is-active .crow__name { transform: translateX(14px); }
+.crow.is-active .crow__go { background: var(--maroon); border-color: var(--maroon); color: #f7eee2; transform: rotate(-45deg); }
+
+.hp { position: fixed; left: 0; top: 0; z-index: 1; pointer-events: none; }
+.hp__frame { position: absolute; width: 300px; height: 380px; margin: -190px 0 0 -150px; overflow: hidden; opacity: 0; transform: scale(0.6); }
+.hp__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+
+@media (max-width: 860px) {
+  .crow { grid-template-columns: 72px 1fr 40px; grid-template-areas: 'thumb name go' 'thumb short go'; gap: 4px 18px; padding: 22px 0; }
+  .crow__n { display: none; }
+  .crow__thumb { display: block; grid-area: thumb; width: 72px; height: 88px; overflow: hidden; }
+  .crow__thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .crow__name { grid-area: name; }
+  .crow__short { grid-area: short; font-size: 14px; }
+  .crow__go { grid-area: go; width: 40px; height: 40px; }
+  .crow.is-dimmed > span:not(.crow__rule) { opacity: 1; }
+}

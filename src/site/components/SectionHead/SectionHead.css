@@ -1,0 +1,7 @@
+.section-head { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px 60px; align-items: end; margin-bottom: clamp(48px, 8vh, 96px); }
+.section-head__main { display: grid; gap: 22px; }
+.section-head__aside { display: grid; gap: 22px; justify-items: start; }
+.section-head--center { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+.section-head--center .section-head__main, .section-head--center .section-head__aside { justify-items: center; }
+.section-head--center .lead { margin: 0 auto; }
+@media (max-width: 860px) { .section-head { grid-template-columns: 1fr; } }

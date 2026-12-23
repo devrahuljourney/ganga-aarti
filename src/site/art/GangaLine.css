@@ -1,0 +1,3 @@
+.ganga { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.ganga svg { position: absolute; inset: 0; overflow: visible; }
+.ganga path { stroke: var(--gold); stroke-width: 1; opacity: 0.75; }

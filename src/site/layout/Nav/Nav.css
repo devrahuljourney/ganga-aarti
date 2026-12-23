@@ -1,0 +1,53 @@
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; color: var(--cream); transition: transform 0.7s var(--ease); }
+.nav.is-hidden { transform: translateY(-100%); }
+.nav__bar { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 24px; height: var(--nav-h); padding: 0 var(--pad); transition: background 0.6s var(--ease), height 0.6s var(--ease), border-color 0.6s; border-bottom: 1px solid transparent; }
+.nav.is-solid .nav__bar { background: rgba(20, 16, 13, 0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); height: 72px; border-bottom-color: rgba(239, 230, 214, 0.08); }
+.nav.is-open .nav__bar { background: transparent; border-bottom-color: transparent; backdrop-filter: none; }
+
+.notice { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 10px; height: 36px; padding: 0 var(--pad); background: var(--maroon); color: #f7eee2; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; transition: height 0.5s var(--ease), opacity 0.4s; overflow: hidden; }
+:lang(hi) .notice { font-size: 14px; letter-spacing: 0.03em; text-transform: none; }
+.notice svg { transition: transform 0.5s var(--ease); }
+.notice:hover svg { transform: translateX(4px); }
+.nav.is-solid .notice, .nav.is-open .notice { height: 0; opacity: 0; }
+
+.wordmark { display: inline-grid; line-height: 1; gap: 6px; }
+.wordmark__main { font-family: var(--font-deva); font-size: 26px; letter-spacing: 0.01em; }
+:lang(en) .wordmark__main { font-family: var(--font-serif); font-size: 28px; font-weight: 500; }
+.wordmark__sub { font-size: 9.5px; letter-spacing: 0.42em; text-transform: uppercase; color: var(--gold); }
+:lang(hi) .wordmark__sub { font-family: 'Mukta', sans-serif; font-size: 11px; letter-spacing: 0.2em; }
+
+.nav__links { display: flex; gap: clamp(22px, 2.6vw, 44px); }
+.nav__link { position: relative; font-size: 12.5px; letter-spacing: 0.2em; text-transform: uppercase; padding: 8px 0; color: var(--cream-dim); transition: color 0.4s; }
+:lang(hi) .nav__link { font-size: 16px; letter-spacing: 0.02em; text-transform: none; }
+.nav__link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: right; transition: transform 0.6s var(--ease); }
+.nav__link:hover, .nav__link.is-active { color: var(--cream); }
+.nav__link:hover::after, .nav__link.is-active::after { transform: scaleX(1); transform-origin: left; }
+
+.nav__end { display: flex; align-items: center; gap: 22px; }
+.nav__cta { height: 46px; padding: 0 22px; }
+.nav__burger { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid rgba(239, 230, 214, 0.25); }
+
+.lang { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 0.16em; color: var(--cream-dim); padding: 8px 0; }
+.lang span { transition: color 0.4s; }
+.lang .is-on { color: var(--gold); }
+.lang__sep { width: 1px; height: 12px; background: rgba(239, 230, 214, 0.3); }
+
+.mmenu { position: fixed; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; padding: calc(var(--nav-h) + 28px) var(--pad) 32px; background: var(--night); }
+.mmenu__links { display: grid; }
+.mmenu__link { display: flex; align-items: baseline; gap: 18px; padding: 14px 0; border-bottom: 1px solid var(--line); overflow: hidden; }
+.mmenu__link em { font-style: normal; font-size: 11px; letter-spacing: 0.2em; color: var(--gold); }
+.mmenu__link span { display: block; font-family: var(--font-serif); font-size: clamp(2rem, 9vw, 3rem); line-height: 1.15; }
+:lang(hi) .mmenu__link span { font-family: var(--font-deva); font-size: clamp(1.8rem, 8vw, 2.6rem); }
+.mmenu__foot { display: grid; gap: 12px; }
+
+@media (max-width: 1080px) {
+  .nav__links { display: none; }
+  .nav__burger { display: inline-flex; }
+}
+@media (max-width: 640px) {
+  .nav__cta { display: none; }
+  .wordmark__main { font-size: 22px; }
+  :lang(en) .wordmark__main { font-size: 24px; }
+  .notice { font-size: 10.5px; letter-spacing: 0.1em; }
+}
+@media (min-width: 1081px) { .mmenu { display: none; } }

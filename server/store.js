@@ -14,21 +14,30 @@ export async function read(name, fallback) {
   }
 }
 
-export function write(name, data) {
+async function persist(name, data) {
+  const target = fileFor(name);
+  const temp = `${target}.${process.pid}.${Date.now()}.tmp`;
+  await fs.mkdir(DATA_DIR, { recursive: true });
+  await fs.writeFile(temp, JSON.stringify(data, null, 2));
+  await fs.rename(temp, target);
+}
+
+function enqueue(name, task) {
   const previous = queues.get(name) || Promise.resolve();
-  const next = previous.then(async () => {
-    const target = fileFor(name);
-    const temp = `${target}.${process.pid}.tmp`;
-    await fs.writeFile(temp, JSON.stringify(data, null, 2));
-    await fs.rename(temp, target);
-  });
+  const next = previous.then(task);
   queues.set(name, next.catch(() => {}));
   return next;
 }
 
-export async function update(name, fallback, mutate) {
-  const data = await read(name, fallback);
-  const result = await mutate(data);
-  await write(name, data);
-  return result;
+export function write(name, data) {
+  return enqueue(name, () => persist(name, data));
+}
+
+export function update(name, fallback, mutate) {
+  return enqueue(name, async () => {
+    const data = await read(name, fallback);
+    const result = await mutate(data);
+    await persist(name, data);
+    return result;
+  });
 }

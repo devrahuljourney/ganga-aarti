@@ -1,0 +1,9 @@
+.premise { overflow: hidden; text-align: center; }
+.premise__lotus { position: absolute; left: 50%; top: 50%; width: min(860px, 120vw); margin: calc(min(860px, 120vw) / -2) 0 0 calc(min(860px, 120vw) / -2); color: rgba(124, 29, 34, 0.16); pointer-events: none; }
+.premise__inner { position: relative; display: grid; justify-items: center; gap: 40px; max-width: 1060px; }
+.premise__quote { margin: 0; font-family: var(--font-serif); font-size: clamp(1.9rem, 3.6vw, 3.5rem); line-height: 1.25; color: var(--ink); }
+:lang(hi) .premise__quote { font-family: var(--font-deva); font-size: clamp(1.6rem, 3vw, 2.9rem); line-height: 1.5; }
+.premise__word { display: inline; }
+.premise__by { font-family: var(--font-serif); font-style: italic; font-size: 1.2rem; color: var(--maroon); }
+:lang(hi) .premise__by { font-family: var(--font-deva); font-style: normal; }
+.premise__by::before { content: '— '; }
