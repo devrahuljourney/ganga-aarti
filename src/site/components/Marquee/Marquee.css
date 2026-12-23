@@ -1,0 +1,5 @@
+.marquee { overflow: hidden; white-space: nowrap; user-select: none; }
+.marquee__track { display: inline-flex; will-change: transform; }
+.marquee__row { display: inline-flex; flex-shrink: 0; }
+.marquee__item { display: inline-flex; align-items: center; gap: 0.5em; padding-right: 0.5em; }
+.marquee__mark { width: 0.32em; height: 0.48em; fill: var(--fire); filter: drop-shadow(0 0 0.2em var(--fire)); }

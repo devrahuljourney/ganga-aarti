@@ -1,0 +1,7 @@
+.diya { display: block; overflow: visible; }
+.diya-flame { transform-box: fill-box; transform-origin: 50% 100%; }
+.diya.is-lit .diya-flame__outer { animation: diya-flicker 0.21s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+.diya.is-lit .diya-flame__inner { animation: diya-flicker 0.14s ease-in-out infinite alternate-reverse; transform-box: fill-box; transform-origin: 50% 100%; }
+.diya.is-lit .diya-glow { animation: diya-breathe 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes diya-flicker { from { transform: scale(1, 1) skewX(-2deg); } to { transform: scale(0.9, 1.07) skewX(2deg); } }
+@keyframes diya-breathe { 50% { transform: scale(1.15); opacity: 0.8; } }

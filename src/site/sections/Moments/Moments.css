@@ -1,0 +1,18 @@
+.moments { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--night); }
+.moments__ghost { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; text-align: center; font-size: 30vw; line-height: 1; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgba(243, 196, 103, 0.07); pointer-events: none; }
+.moments__track { position: relative; height: 100%; display: flex; align-items: center; gap: clamp(24px, 3vw, 56px); padding: 0 var(--pad); width: max-content; will-change: transform; }
+.moments__head { width: min(520px, 80vw); flex-shrink: 0; display: grid; gap: 18px; }
+.moment { position: relative; margin: 0; flex-shrink: 0; display: grid; gap: 14px; }
+.moment .media-frame { overflow: hidden; border-radius: 18px; background: var(--ink-2); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8); }
+.moment .media-frame img, .moment .media-frame video { width: 100%; height: 100%; object-fit: cover; scale: 1.25; }
+.moment--tall .media-frame { width: min(34vh, 70vw); height: 62vh; border-radius: 999px 999px 18px 18px; }
+.moment--wide .media-frame { width: min(96vh, 86vw); height: 54vh; }
+.moment--square .media-frame { width: 52vh; height: 52vh; border-radius: 50%; }
+.moment figcaption { display: flex; gap: 14px; align-items: baseline; color: var(--smoke-dim); }
+.moment figcaption span { font-size: 0.75rem; color: var(--gold); letter-spacing: 0.2em; }
+.moments__bar { position: absolute; left: var(--pad); right: var(--pad); bottom: 40px; height: 1px; background: var(--smoke-faint); }
+.moments__bar span { position: absolute; inset: 0; background: linear-gradient(90deg, var(--marigold), var(--rani)); transform: scaleX(0); transform-origin: left; }
+@media (max-width: 760px) {
+  .moment--tall .media-frame { height: 56vh; width: 62vw; }
+  .moment--square .media-frame { width: 72vw; height: 72vw; }
+}

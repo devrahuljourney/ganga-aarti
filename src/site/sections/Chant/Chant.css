@@ -1,0 +1,5 @@
+.chant { position: relative; z-index: 2; padding: clamp(40px, 8vh, 90px) 0; margin: -2vh -4vw; background: linear-gradient(90deg, #2a0618, #3d0a22 40%, #4a1a08); box-shadow: 0 30px 80px -20px rgba(224, 33, 122, 0.25); }
+.chant__row { font-family: var(--font-deva); font-size: clamp(3rem, 9vw, 9rem); line-height: 1.15; }
+:lang(en) .chant__row { font-family: var(--font-display); font-style: italic; }
+.chant__row--fill { color: var(--gold); }
+.chant__row--line { color: transparent; -webkit-text-stroke: 1px rgba(243, 196, 103, 0.55); }
